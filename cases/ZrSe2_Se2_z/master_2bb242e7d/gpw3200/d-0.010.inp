@@ -1,0 +1,127 @@
+ # Version information for this restart file 
+ # current date 2026-12-01 16:24:40.296
+ # current working dir /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/gw_p43_rpa_rirs_small_cell_full_kp/0157_zero_point_thermal_expansion/static/ZrSe2/xa+0.000_xc+0.000
+ # Program compiled at                                       2026-08-22 19:09:23
+ # Program compiled on                                                    login7
+ # Program compiled for                                                   x86_64
+ # Source code revision number                                       git:c92cc08
+ &GLOBAL
+   PRINT_LEVEL MEDIUM
+   PROJECT_NAME "geo"
+   RUN_TYPE ENERGY_FORCE
+ &END GLOBAL
+ &FORCE_EVAL
+   &DFT
+     BASIS_SET_FILE_NAME BASIS_MOLOPT_UZH
+     POTENTIAL_FILE_NAME POTENTIAL_UZH
+     &SCF
+       MAX_SCF 300
+       EPS_SCF  1.0000000000000000E-008
+       ADDED_MOS 40
+       &SMEAR T
+         METHOD FERMI_DIRAC
+         ELECTRONIC_TEMPERATURE  5.0000000000000007E+001
+       &END SMEAR
+       &MIXING T
+         METHOD BROYDEN_MIXING
+         ALPHA  2.0000000000000001E-001
+         BETA  5.0000000000000000E-001
+         NBUFFER 32
+       &END MIXING
+       &PRINT
+         &RESTART OFF
+         &END RESTART
+       &END PRINT
+     &END SCF
+     &QS
+       EPS_DEFAULT  1.0000000000000000E-014
+       METHOD GPW
+     &END QS
+     &MGRID
+       CUTOFF 3200
+       REL_CUTOFF  6.0000000000000000E+001
+     &END MGRID
+     &XC
+       DENSITY_CUTOFF  1.0000000000000000E-010
+       GRADIENT_CUTOFF  1.0000000000000000E-010
+       TAU_CUTOFF  1.0000000000000000E-010
+       &XC_FUNCTIONAL NO_SHORTCUT
+         &PBE T
+         &END PBE
+       &END XC_FUNCTIONAL
+       &VDW_POTENTIAL
+         POTENTIAL_TYPE PAIR_POTENTIAL
+         &PAIR_POTENTIAL
+           TYPE DFTD3(BJ)
+           PARAMETER_FILE_NAME dftd3.dat
+           REFERENCE_FUNCTIONAL "PBE"
+         &END PAIR_POTENTIAL
+       &END VDW_POTENTIAL
+     &END XC
+     &KPOINTS
+       SCHEME "MONKHORST-PACK" "9" "9" "5"
+       PARALLEL_GROUP_SIZE -1
+     &END KPOINTS
+   &END DFT
+   &SUBSYS
+     &CELL
+       A  3.7468482525013704E+000  0.0000000000000000E+000  0.0000000000000000E+000
+       B -1.8734241262506903E+000  3.2448657707915101E+000  0.0000000000000000E+000
+       C  0.0000000000000000E+000  0.0000000000000000E+000  6.0501421878064408E+000
+       MULTIPLE_UNIT_CELL 1 1 1
+       &CELL_REF
+         A  3.8030509762888900E+000  0.0000000000000000E+000  0.0000000000000000E+000
+         B -1.9015254881444501E+000  3.2935387573533901E+000  0.0000000000000000E+000
+         C  0.0000000000000000E+000  0.0000000000000000E+000  6.2316464534406411E+000
+         MULTIPLE_UNIT_CELL 1 1 1
+       &END CELL_REF
+     &END CELL
+     &COORD
+       Zr  0.0000000000000000E+000  0.0000000000000000E+000  0.0000000000000000E+000
+       Se      -0.00000000000000       2.16324384719434       1.59150350761940
+       Se  1.8734241262506839E+000  1.0816219235971700E+000 -1.6015035076188937E+000
+     &END COORD
+     &KIND "Se"
+       BASIS_SET "TZV2P-MOLOPT-PBE-GTH-q6"
+       POTENTIAL "GTH-PBE-q6"
+       &POTENTIAL
+         2 4 0 0
+           5.1043991793442001E-001 0
+         3
+           4.3245998840835997E-001 3  6.5183316655432604E+000 -2.2271636569302000E-001 -1.1961292799044501E+000
+                                                              -1.6579582562351101E+000  3.0883912187938800E+000
+                                                                                       -2.4513194177780302E+000
+           4.7050486240342998E-001 2  2.2812596669297500E+000  3.6533517772229002E-001
+                                                              -4.3228927118996002E-001
+           6.2563043874748003E-001 1  4.3980038866709997E-001
+         # Potential name: GTH-PBE-Q6 for element symbol: SE
+         # Potential read from the potential filename: POTENTIAL_UZH
+       &END POTENTIAL
+     &END KIND
+     &KIND "Zr"
+       BASIS_SET "TZV2P-MOLOPT-PBE-GTH-q12"
+       POTENTIAL "GTH-PBE-q12"
+       &POTENTIAL
+         4 6 2 0
+           4.7694641755903000E-001 2  7.7974252309230998E+000 -1.6770977918965400E+000
+         3
+           2.5756497421803998E-001 2  2.3363963783835480E+001 -8.5719336789603595E+000
+                                                               1.0816675328128539E+001
+           2.8360599528352998E-001 2  8.5867192091568807E+000 -5.3773547837067204E+000
+                                                               6.3377898662004597E+000
+           5.6758608564471003E-001 2  2.5201950259659999E-002  2.7685105730968002E-001
+                                                              -3.1987782708565998E-001
+         # Potential name: GTH-PBE-Q12 for element symbol: ZR
+         # Potential read from the potential filename: POTENTIAL_UZH
+       &END POTENTIAL
+     &END KIND
+     &TOPOLOGY
+       NUMBER_OF_ATOMS 3
+       MULTIPLE_UNIT_CELL 1 1 1
+     &END TOPOLOGY
+   &END SUBSYS
+   &PRINT
+     &FORCES ON
+     &END FORCES
+   &END PRINT
+ &END FORCE_EVAL

@@ -1,0 +1,114 @@
+ # Version information for this restart file 
+ # current date 2026-11-29 23:37:23.570
+ # current working dir /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/gw_p43_rpa_rirs_small_cell_full_kp/0157_zero_point_thermal_expansion/static/NaCl/xa+0.000
+ # Program compiled at                                       2026-08-22 19:09:23
+ # Program compiled on                                                    login7
+ # Program compiled for                                                   x86_64
+ # Source code revision number                                       git:c92cc08
+ &GLOBAL
+   PRINT_LEVEL MEDIUM
+   PROJECT_NAME "geo"
+   RUN_TYPE ENERGY_FORCE
+ &END GLOBAL
+ &FORCE_EVAL
+   &DFT
+     BASIS_SET_FILE_NAME BASIS_MOLOPT_UZH
+     POTENTIAL_FILE_NAME POTENTIAL_UZH
+     &SCF
+       MAX_SCF 300
+       EPS_SCF  1.0000000000000000E-008
+       &MIXING T
+         METHOD BROYDEN_MIXING
+         ALPHA  2.0000000000000001E-001
+         BETA  5.0000000000000000E-001
+         NBUFFER 32
+       &END MIXING
+       &PRINT
+         &RESTART OFF
+         &END RESTART
+       &END PRINT
+     &END SCF
+     &QS
+       EPS_DEFAULT  1.0000000000000000E-014
+       METHOD GPW
+     &END QS
+     &MGRID
+       CUTOFF 1600
+       REL_CUTOFF  6.0000000000000000E+001
+     &END MGRID
+     &XC
+       DENSITY_CUTOFF  1.0000000000000000E-010
+       GRADIENT_CUTOFF  1.0000000000000000E-010
+       TAU_CUTOFF  1.0000000000000000E-010
+       &XC_FUNCTIONAL NO_SHORTCUT
+         &PBE T
+         &END PBE
+       &END XC_FUNCTIONAL
+       &VDW_POTENTIAL
+         POTENTIAL_TYPE PAIR_POTENTIAL
+         &PAIR_POTENTIAL
+           TYPE DFTD3(BJ)
+           PARAMETER_FILE_NAME dftd3.dat
+           REFERENCE_FUNCTIONAL "PBE"
+         &END PAIR_POTENTIAL
+       &END VDW_POTENTIAL
+     &END XC
+     &KPOINTS
+       SCHEME "MONKHORST-PACK" "9" "9" "9"
+       PARALLEL_GROUP_SIZE -1
+     &END KPOINTS
+   &END DFT
+   &SUBSYS
+     &CELL
+       A  0.0000000000000000E+000  2.7938511746013899E+000  2.7938511746013899E+000
+       B  2.7938511746013899E+000  0.0000000000000000E+000  2.7938511746014001E+000
+       C  2.7938511746013899E+000  2.7938511746013899E+000  0.0000000000000000E+000
+       MULTIPLE_UNIT_CELL 1 1 1
+       &CELL_REF
+         A  0.0000000000000000E+000  2.8776667098394406E+000  2.8776667098394406E+000
+         B  2.8776667098394406E+000  0.0000000000000000E+000  2.8776667098394406E+000
+         C  2.8776667098394406E+000  2.8776667098394406E+000  0.0000000000000000E+000
+         MULTIPLE_UNIT_CELL 1 1 1
+       &END CELL_REF
+     &END CELL
+     &COORD
+       Na      -0.00500000000000       0.00000000000000       0.00000000000000
+       Cl  2.7938511746013899E+000  2.7938511746013899E+000  2.7938511746013952E+000
+     &END COORD
+     &KIND "Cl"
+       BASIS_SET "TZV2P-MOLOPT-PBE-GTH-q7"
+       POTENTIAL "GTH-PBE-q7"
+       &POTENTIAL
+         2 5 0 0
+           4.1014709847563002E-001 1 -6.3785211021733801E+000
+         2
+           3.3955269964986001E-001 2  1.5219286588397461E+001 -4.9345222897701300E+000
+                                                               6.3706830092044697E+000
+           3.7848905310802000E-001 1  4.3385977681680803E+000
+         # Potential name: GTH-PBE-Q7 for element symbol: CL
+         # Potential read from the potential filename: POTENTIAL_UZH
+       &END POTENTIAL
+     &END KIND
+     &KIND "Na"
+       BASIS_SET "TZV2P-MOLOPT-PBE-GTH-q9"
+       POTENTIAL "GTH-PBE-q9"
+       &POTENTIAL
+         3 6 0 0
+           2.3296140238086999E-001 2  4.3081460447765002E-001 -1.7323684620336999E-001
+         2
+           1.3516234623340001E-001 1  3.4491808301949312E+001
+           1.3741951518736001E-001 1 -1.4195652161372561E+001
+         # Potential name: GTH-PBE-Q9 for element symbol: NA
+         # Potential read from the potential filename: POTENTIAL_UZH
+       &END POTENTIAL
+     &END KIND
+     &TOPOLOGY
+       NUMBER_OF_ATOMS 2
+       MULTIPLE_UNIT_CELL 1 1 1
+     &END TOPOLOGY
+   &END SUBSYS
+   &PRINT
+     &FORCES ON
+     &END FORCES
+   &END PRINT
+ &END FORCE_EVAL
